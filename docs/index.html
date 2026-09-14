@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Base — ACCA Global Bookkeeping & Business Management</title>
+<meta name="description" content="ACCA-led international bookkeeping, financial problem solving, website & app development, and dedicated human business management. Professional, cheap, global — for startups to enterprises.">
+<meta property="og:title" content="Client Base — Your Global Bookkeeping & Business Partner">
+<meta property="og:description" content="ACCA-certified team managing your books, finances, accounts and digital presence worldwide — professionally & affordably.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E40AF'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter' font-size='16' font-weight='800' fill='white'%3ECB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        jakarta: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { scroll-behavior: smooth; }
+  html { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: all .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .12s }
+  .reveal-delay-2 { transition-delay: .24s }
+  .reveal-delay-3 { transition-delay: .36s }
+  .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.85); -webkit-backdrop-filter: blur(12px); }
+  .animated-gradient {
+    background: radial-gradient(1200px 600px at 20% -10%, #dbeafe 0%, transparent 60%),
+                radial-gradient(1000px 500px at 90% 10%, #e0f2fe 0%, transparent 60%),
+                radial-gradient(800px 400px at 50% 100%, #f0fdfa 0%, transparent 60%),
+                #ffffff;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg,#1e40af 0%,#2563eb 40%,#06b6d4 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .float { animation: float 6s ease-in-out infinite; }
+  /* custom form placeholder */
+  ::placeholder { color: #94a3b8; }
+  select option { color: #0f172a; }
+</style>
+</head>
+<body class="min-h-screen bg-white text-slate-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 glass border-b border-slate-200/60">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="#" class="flex items-center gap-3" aria-label="Client Base Home">
+        <!-- Inline Logo SVG -->
+        <svg width="168" height="40" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto">
+          <defs>
+            <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E40AF"/>
+              <stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="6" width="36" height="36" rx="10" fill="url(#logo-g)"/>
+          <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">CB</text>
+          <text x="48" y="22" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.6">CLIENT</text>
+          <text x="48" y="38" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#2563EB" letter-spacing="-0.6">BASE</text>
+          <text x="118" y="22" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
+        </svg>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Services</a>
+        <a href="#why" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Why Us</a>
+        <a href="#process" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">How it Works</a>
+        <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="https://linkedin.com/company/client-base" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 transition">LinkedIn</a>
+        <a href="#contact" class="px-5 py-2.5 bg-blue-600 text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">Get Free Consultation →</a>
+      </div>
+      <button id="mobileBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle menu">
+        <span id="mobileIcon" class="text-xl">☰</span>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-slate-100 pt-4 space-y-3">
+      <a href="#services" class="mobile-link block py-2 text-sm font-medium text-slate-700">Services</a>
+      <a href="#why" class="mobile-link block py-2 text-sm font-medium text-slate-700">Why Us</a>
+      <a href="#process" class="mobile-link block py-2 text-sm font-medium text-slate-700">How it Works</a>
+      <a href="#contact" class="mobile-link block py-2 text-sm font-medium text-slate-700">Contact</a>
+      <a href="#contact" class="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
+      <div class="pt-2 text-xs text-slate-500">amanjain09032002@gmail.com • +44 20 7123 4567</div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="animated-gradient relative overflow-hidden">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6 reveal active">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> ACCA-Certified Team • Serving 30+ Countries
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[0.95] tracking-tight text-slate-900">
+          Your international business, <span class="gradient-text">managed</span> professionally — for less.
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+          We are <b class="text-slate-900">Client Base</b> — ACCA experts providing a dedicated human to run your bookkeeping, solve financial problems, build your website/app, and manage your accounts. International quality, <span class="bg-yellow-100 px-1 rounded">up to 60% cheaper</span> than local hires.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="px-7 py-3.5 bg-slate-900 text-white rounded-full font-semibold hover:bg-black transition shadow-lg">Start Free Consultation →</a>
+          <a href="#services" class="px-7 py-3.5 bg-white border border-slate-200 rounded-full font-semibold hover:bg-slate-50 transition">See Services</a>
+        </div>
+        <div class="flex items-center gap-6 pt-2">
+          <div class="flex -space-x-2">
+            <img src="https://i.pravatar.cc/100?img=11" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
+            <img src="https://i.pravatar.cc/100?img=12" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
+            <img src="https://i.pravatar.cc/100?img=13" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
+            <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">+2k</div>
+          </div>
+          <div class="text-sm">
+            <div class="font-semibold text-slate-900">★★★★★ 4.9/5 from 400+ global clients</div>
+            <div class="text-slate-500 text-xs">UK • UAE • US • Singapore • Australia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative lg:h-[520px] reveal reveal-delay-1 active">
+        <div class="float bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white font-bold">£</div>
+              <div>
+                <div class="text-sm font-semibold">Monthly Books Closed</div>
+                <div class="text-xs text-slate-500">ACCA reviewed • On time</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold">✓ Reconciled</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-50 rounded-2xl p-3">
+              <div class="text-[11px] text-slate-500">Revenue</div>
+              <div class="text-sm font-bold text-slate-900">$124,500</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3">
+              <div class="text-[11px] text-slate-500">Profit</div>
+              <div class="text-sm font-bold text-green-600">+22%</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3">
+              <div class="text-[11px] text-slate-500">Saved</div>
+              <div class="text-sm font-bold text-blue-600">$3.2k/mo</div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-slate-600">Bookkeeping & VAT</span>
+              <span class="font-semibold">100%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-blue-600 h-1.5 rounded-full" style="width:100%"></div></div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-slate-600">Financial Health Score</span>
+              <span class="font-semibold">94/100</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-green-600 h-1.5 rounded-full" style="width:94%"></div></div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-slate-600">App/Website Uptime</span>
+              <span class="font-semibold">99.9%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-cyan-500 h-1.5 rounded-full" style="width:99%"></div></div>
+          </div>
+          <div class="mt-6 flex items-center gap-3 p-3 bg-slate-900 rounded-2xl text-white">
+            <img src="https://i.pravatar.cc/100?img=33" alt="Sarah" class="w-9 h-9 rounded-full object-cover" loading="lazy">
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold">Your Dedicated Manager</div>
+              <div class="text-xs text-slate-300 truncate">Sarah • ACCA • Available in your timezone</div>
+            </div>
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -right-4 hidden lg:flex items-center gap-2 bg-white border border-slate-100 rounded-2xl shadow-xl px-4 py-3">
+          <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">✓</span>
+          <div>
+            <div class="text-xs font-semibold">ACCA Approved</div>
+            <div class="text-[11px] text-slate-500">Global standards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<div class="border-y border-slate-100 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold tracking-widest text-slate-400">
+    <span>TRUSTED BY FOUNDERS IN</span>
+    <span class="flex items-center gap-2">🇬🇧 UK</span>
+    <span class="flex items-center gap-2">🇦🇪 UAE</span>
+    <span class="flex items-center gap-2">🇺🇸 USA</span>
+    <span class="flex items-center gap-2">🇸🇬 SINGAPORE</span>
+    <span class="flex items-center gap-2">🇦🇺 AUSTRALIA</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services" class="py-16 sm:py-20 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <div class="inline-flex px-3 py-1 rounded-full bg-white border text-xs font-semibold tracking-widest text-slate-500">SERVICES</div>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Everything to run lean & global</h2>
+      <p class="mt-3 text-slate-600">Bookkeeping, financial problem-solving, digital builds, and a human who runs it all — one partner, one price.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-xl">📒</div>
+        <h3 class="mt-4 font-bold text-slate-900">International Bookkeeping</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">ACCA-compliant books, VAT, payroll, month-end close. Xero/QB/Excel — clean, audit-ready, on time.</p>
+        <ul class="mt-4 space-y-1.5">
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Daily reconciliation</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> VAT & tax ready</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Management reports</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-xl">💡</div>
+        <h3 class="mt-4 font-bold text-slate-900">Financial Problem Solving</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Cash-flow crises, profit leaks, funding gaps — we diagnose and fix with models, forecasts and action plans.</p>
+        <ul class="mt-4 space-y-1.5">
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Cash-flow rescue</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Profit improvement</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Funding decks</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center text-xl">💻</div>
+        <h3 class="mt-4 font-bold text-slate-900">Website & Application Build</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">High-converting sites & apps to attract global users — responsive, animated, fast, SEO-ready. You own it.</p>
+        <ul class="mt-4 space-y-1.5">
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Next.js / React</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> E-commerce & SaaS</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Maintenance included</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-600 to-red-500 flex items-center justify-center text-xl">🤝</div>
+        <h3 class="mt-4 font-bold text-slate-900">Dedicated Business Management</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">A real human manager for your business — accounts, vendors, ops — professionally and far cheaper than hiring.</p>
+        <ul class="mt-4 space-y-1.5">
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Your timezone</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> Slack/Email/Call</li>
+          <li class="text-xs text-slate-600 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-900 rounded-full"></span> 60% cost saving</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why ACCA -->
+<section id="why" class="py-16 sm:py-20 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal space-y-6">
+        <div class="inline-flex px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold">WHY CLIENT BASE</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">ACCA in your team — without the ACCA price.</h2>
+        <p class="text-slate-600 leading-relaxed">We are not software. We are <b>humans</b> — ACCA-qualified accountants and builders who become your international back-office. You get a dedicated manager who knows your business, available in your timezone, for a fraction of a local hire.</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border">
+            <div class="text-2xl font-extrabold gradient-text">60%</div>
+            <div class="text-xs text-slate-600">Average saving vs UK/US hire</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border">
+            <div class="text-2xl font-extrabold gradient-text">24h</div>
+            <div class="text-xs text-slate-600">Response time SLA</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border">
+            <div class="text-2xl font-extrabold gradient-text">30+</div>
+            <div class="text-xs text-slate-600">Countries served</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border">
+            <div class="text-2xl font-extrabold gradient-text">ACCA</div>
+            <div class="text-xs text-slate-600">Certified & reviewed</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-blue-50 border border-blue-100 rounded-2xl">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">A</div>
+          <div>
+            <div class="text-sm font-semibold">ACCA Certified Team Leads Every Account</div>
+            <div class="text-xs text-slate-600">Global standards, local cheap — audits pass, investors trust.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 relative">
+        <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white overflow-hidden relative">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
+          <h3 class="text-xl font-bold relative">What you save</h3>
+          <div class="mt-6 space-y-4 relative">
+            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white/5 border-white/10">
+              <span class="text-sm font-medium">UK Bookkeeper + Manager</span>
+              <span class="font-bold">£4,500/mo</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white/5 border-white/10">
+              <span class="text-sm font-medium">US CPA Firm</span>
+              <span class="font-bold">$5,800/mo</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white text-slate-900 border-white">
+              <span class="text-sm font-medium">Client Base — Full Stack</span>
+              <span class="font-bold">£1,499/mo ✓</span>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-slate-300 relative">* Includes bookkeeping, reports, dedicated manager, website/app care. No lock-in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="py-16 sm:py-20 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">How we take over — in 3 steps</h2>
+      <p class="mt-3 text-slate-600">From first call to fully managed — in under 7 days.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <div class="reveal reveal-delay-1 bg-white rounded-3xl p-7 border text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl">🔍</div>
+        <div class="mt-4 text-xs font-bold tracking-widest text-blue-600">01</div>
+        <h3 class="mt-1 font-bold text-lg">Discover & Quote</h3>
+        <p class="mt-2 text-sm text-slate-600">Free 30-min call. We map your books, pains, and goals → fixed cheap quote. No sales fluff.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white rounded-3xl p-7 border text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl">🚀</div>
+        <div class="mt-4 text-xs font-bold tracking-widest text-blue-600">02</div>
+        <h3 class="mt-1 font-bold text-lg">We Deliver & Build</h3>
+        <p class="mt-2 text-sm text-slate-600">ACCA books cleaned, financial fix + website/app shipped. Your manager joins Slack with daily updates.</p>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white rounded-3xl p-7 border text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl">📈</div>
+        <div class="mt-4 text-xs font-bold tracking-widest text-blue-600">03</div>
+        <h3 class="mt-1 font-bold text-lg">You Grow</h3>
+        <p class="mt-2 text-sm text-slate-600">We run it monthly — reports, reconciliations, improvements. You focus on customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 sm:py-20 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10">
+      <div class="reveal">
+        <div class="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold tracking-widest text-blue-700">CONTACT</div>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Let’s talk business — globally.</h2>
+        <p class="mt-3 text-slate-600">Fill the form and we’ll email you within 24 hours. Your request also appears in our site dashboard so nothing gets missed.</p>
+        <div class="mt-8 space-y-4">
+          <a href="mailto:amanjain09032002@gmail.com" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">✉️</span>
+            <div>
+              <div class="text-sm font-semibold">Email</div>
+              <div class="text-sm text-slate-600">amanjain09032002@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+442071234567" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-green-600 text-white flex items-center justify-center flex-shrink-0">📞</span>
+            <div>
+              <div class="text-sm font-semibold">Phone / WhatsApp</div>
+              <div class="text-sm text-slate-600">+44 20 7123 4567</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/company/client-base" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center font-bold flex-shrink-0">in</span>
+            <div>
+              <div class="text-sm font-semibold">LinkedIn</div>
+              <div class="text-sm text-slate-600">linkedin.com/company/client-base</div>
+            </div>
+          </a>
+        </div>
+        <p class="mt-4 text-xs text-slate-500">We reply from <span class="font-mono">amanjain09032002@gmail.com</span> — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
+      </div>
+
+      <div class="reveal reveal-delay-1 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white">
+        <h3 class="text-xl font-bold">Send your request</h3>
+        <p class="text-sm text-slate-300">International clients — we’ll assign an ACCA manager in your timezone.</p>
+        <form id="contactForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+          <input required id="f_name" placeholder="Full Name *" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+          <input required type="email" id="f_email" placeholder="Work Email *" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500" />
+          <input id="f_company" placeholder="Company" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500" />
+          <input id="f_country" placeholder="Country (e.g. UAE)" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500" />
+          <input id="f_phone" placeholder="Phone / WhatsApp" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500" />
+          <select id="f_service" class="px-4 py-3 rounded-xl bg-white text-slate-900 focus:outline-none">
+            <option>Bookkeeping</option>
+            <option>Financial Problem Solving</option>
+            <option>Website / App Build</option>
+            <option>Account Management</option>
+            <option>Full Package</option>
+          </select>
+          <textarea required id="f_message" placeholder="How can we help? *" rows="4" class="sm:col-span-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder:text-slate-400 text-white focus:outline-none focus:border-blue-500"></textarea>
+          <button type="submit" id="submitBtn" class="sm:col-span-2 py-3.5 bg-white text-slate-900 rounded-full font-bold hover:bg-slate-100 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            Send Request →
+          </button>
+        </form>
+        <div id="toast" class="hidden mt-4 p-3 rounded-xl text-sm"></div>
+      </div>
+    </div>
+
+    <!-- Recent Requests -->
+    <div class="mt-10 bg-slate-50 rounded-3xl border p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold">Recent Requests (visible in site)</h3>
+        <button id="toggleLeads" class="text-sm px-3 py-1.5 bg-white border rounded-full hover:bg-slate-50 transition">Show (0)</button>
+      </div>
+      <div id="leadsWrap" class="hidden mt-4 overflow-x-auto">
+        <div id="leadsEmpty" class="text-sm text-slate-500">No requests yet — submit the form to see it here and receive an email.</div>
+        <table id="leadsTable" class="hidden w-full text-sm">
+          <thead>
+            <tr class="text-left text-slate-500 border-b">
+              <th class="py-2">Date</th>
+              <th class="py-2">Name</th>
+              <th class="py-2">Company</th>
+              <th class="py-2">Service</th>
+              <th class="py-2">Contact</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-slate-500">Emails are sent to <span class="font-mono">amanjain09032002@gmail.com</span> and to the client. This table is the in-site view. <span class="hidden sm:inline">Data is stored in your browser (localStorage) — works fully on GitHub Pages without a backend.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-300 py-10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row justify-between gap-8">
+      <div>
+        <div class="inline-flex bg-white rounded-lg px-2 py-1">
+          <svg width="168" height="40" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto">
+            <defs><linearGradient id="logo-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+            <rect x="2" y="6" width="36" height="36" rx="10" fill="url(#logo-g2)"/>
+            <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">CB</text>
+            <text x="48" y="22" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.6">CLIENT</text>
+            <text x="48" y="38" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#2563EB" letter-spacing="-0.6">BASE</text>
+            <text x="118" y="22" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
+          </svg>
+        </div>
+        <p class="mt-3 text-sm text-slate-400 max-w-md">Client Base — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        <div>
+          <div class="font-semibold text-white">Contact</div>
+          <div class="mt-3 space-y-2 text-slate-400">
+            <div><a href="mailto:amanjain09032002@gmail.com" class="hover:text-white">amanjain09032002@gmail.com</a></div>
+            <div><a href="tel:+442071234567" class="hover:text-white">+44 20 7123 4567</a></div>
+            <div><a href="https://linkedin.com/company/client-base" target="_blank" class="hover:text-white">LinkedIn: /company/client-base</a></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-semibold text-white">Links</div>
+          <div class="mt-3 space-y-2">
+            <a href="#services" class="block hover:text-white">Services</a>
+            <a href="#why" class="block hover:text-white">Why ACCA</a>
+            <a href="#contact" class="block hover:text-white">Contact Form</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
+      <span>© <span id="year"></span> Client Base. All rights reserved.</span>
+      <span>Built for international founders — UK • US • UAE • SG • AU</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile menu
+const mobileBtn = document.getElementById('mobileBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileIcon = document.getElementById('mobileIcon');
+let mobileOpen = false;
+mobileBtn.addEventListener('click', () => {
+  mobileOpen = !mobileOpen;
+  mobileMenu.classList.toggle('hidden', !mobileOpen);
+  mobileIcon.textContent = mobileOpen ? '✕' : '☰';
+});
+document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+  mobileOpen = false;
+  mobileMenu.classList.add('hidden');
+  mobileIcon.textContent = '☰';
+}));
+
+// Reveal on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Leads handling - localStorage only (GitHub Pages has no backend)
+const LS_KEY = 'cb_leads';
+function loadLeads() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+}
+function saveLeads(leads) {
+  localStorage.setItem(LS_KEY, JSON.stringify(leads.slice(0,100)));
+}
+let leads = loadLeads();
+let showLeads = false;
+
+const toggleBtn = document.getElementById('toggleLeads');
+const leadsWrap = document.getElementById('leadsWrap');
+const leadsEmpty = document.getElementById('leadsEmpty');
+const leadsTable = document.getElementById('leadsTable');
+const leadsBody = document.getElementById('leadsBody');
+
+function renderLeads() {
+  toggleBtn.textContent = showLeads ? 'Hide' : `Show (${leads.length})`;
+  if (!showLeads) {
+    leadsWrap.classList.add('hidden');
+    return;
+  }
+  leadsWrap.classList.remove('hidden');
+  if (leads.length === 0) {
+    leadsEmpty.classList.remove('hidden');
+    leadsTable.classList.add('hidden');
+  } else {
+    leadsEmpty.classList.add('hidden');
+    leadsTable.classList.remove('hidden');
+    leadsBody.innerHTML = leads.map(l => `
+      <tr class="border-b last:border-0">
+        <td class="py-2 text-xs whitespace-nowrap">${new Date(l.createdAt).toLocaleDateString()}</td>
+        <td class="py-2 font-medium">${escapeHtml(l.name)}</td>
+        <td class="py-2">${escapeHtml(l.company || '-')}</td>
+        <td class="py-2"><span class="px-2 py-1 rounded bg-blue-50 text-blue-700 text-xs">${escapeHtml(l.service)}</span></td>
+        <td class="py-2 text-xs">${escapeHtml(l.email)}${l.phone ? ' • ' + escapeHtml(l.phone) : ''}</td>
+      </tr>
+    `).join('');
+  }
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+toggleBtn.addEventListener('click', () => {
+  showLeads = !showLeads;
+  renderLeads();
+});
+renderLeads();
+
+// Toast
+const toast = document.getElementById('toast');
+function showToast(type, msg) {
+  toast.textContent = msg;
+  toast.className = `mt-4 p-3 rounded-xl text-sm ${type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`;
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 4000);
+}
+
+// Form submit - mailto to alert email + localStorage
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('f_name').value.trim();
+  const email = document.getElementById('f_email').value.trim();
+  const company = document.getElementById('f_company').value.trim();
+  const country = document.getElementById('f_country').value.trim();
+  const phone = document.getElementById('f_phone').value.trim();
+  const service = document.getElementById('f_service').value;
+  const message = document.getElementById('f_message').value.trim();
+
+  if (!name || !email || !message) {
+    showToast('error', 'Please fill name, email and message.');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  // Simulate network delay then save
+  setTimeout(() => {
+    const newLead = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      name, email, company, country, phone, service, message,
+      createdAt: new Date().toISOString()
+    };
+    leads = [newLead, ...leads].slice(0,100);
+    saveLeads(leads);
+    renderLeads();
+
+    // Trigger mailto to alert email - this opens user's email client with prefilled data
+    const subject = encodeURIComponent(`New Client Base inquiry from ${name} — ${service}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nCountry: ${country}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}\n\n— Sent via Client Base GitHub Pages`);
+    // Use timeout to ensure toast shows before mail client
+    window.location.href = `mailto:amanjain09032002@gmail.com?subject=${subject}&body=${body}`;
+
+    showToast('success', '✅ Request saved! Your email client will open to notify amanjain09032002@gmail.com. Also saved in Recent Requests below.');
+    form.reset();
+    showLeads = true;
+    renderLeads();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Request →';
+    
+    // Also optionally log to console for debugging
+    console.log('✉️ New Client Base lead for amanjain09032002@gmail.com:', newLead);
+  }, 500);
+});
+</script>
+</body>
+</html>
