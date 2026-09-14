@@ -563,10 +563,13 @@ function showToast(type, msg) {
   setTimeout(() => toast.classList.add('hidden'), 4000);
 }
 
-// Form submit - mailto to alert email + localStorage
+// Form submit - DIRECT EMAIL to amanjain09032002@gmail.com (no mail client popup) + localStorage
+// Uses FormSubmit AJAX (free, no backend needed) - sends directly from Send button to your inbox
+// FIRST SUBMISSION: FormSubmit will send activation email to amanjain09032002@gmail.com - you MUST click "Activate" once, then all future submissions go directly.
+const ALERT_EMAIL = "amanjain09032002@gmail.com";
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = document.getElementById('f_name').value.trim();
   const email = document.getElementById('f_email').value.trim();
@@ -584,33 +587,55 @@ form.addEventListener('submit', (e) => {
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
 
-  // Simulate network delay then save
-  setTimeout(() => {
-    const newLead = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-      name, email, company, country, phone, service, message,
-      createdAt: new Date().toISOString()
-    };
+  const newLead = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    name, email, company, country, phone, service, message,
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    // Direct send via FormSubmit AJAX - no mail client, no redirect
+    const res = await fetch(`https://formsubmit.co/ajax/${ALERT_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        _subject: `New Client Base inquiry from ${name} — ${service}`,
+        _captcha: "false",
+        _template: "table",
+        company: company || "-",
+        country: country || "-",
+        phone: phone || "-",
+        service: service,
+        message: message
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Email failed");
+
+    // Save locally for Recent Requests table
     leads = [newLead, ...leads].slice(0,100);
     saveLeads(leads);
     renderLeads();
-
-    // Trigger mailto to alert email - this opens user's email client with prefilled data
-    const subject = encodeURIComponent(`New Client Base inquiry from ${name} — ${service}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nCountry: ${country}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}\n\n— Sent via Client Base GitHub Pages`);
-    // Use timeout to ensure toast shows before mail client
-    window.location.href = `mailto:amanjain09032002@gmail.com?subject=${subject}&body=${body}`;
-
-    showToast('success', '✅ Request saved! Your email client will open to notify amanjain09032002@gmail.com. Also saved in Recent Requests below.');
+    showToast('success', `✅ Sent directly to ${ALERT_EMAIL}! No email app opened. Also saved in Recent Requests.`);
     form.reset();
     showLeads = true;
     renderLeads();
+    console.log(`✉️ Direct email sent to ${ALERT_EMAIL}:`, newLead);
+  } catch (err) {
+    // Still save locally so you don't lose lead even if email fails
+    leads = [newLead, ...leads].slice(0,100);
+    saveLeads(leads);
+    renderLeads();
+    showLeads = true;
+    renderLeads();
+    console.error("Email send failed:", err);
+    showToast('error', `Email failed (${err.message||"network"}). Lead saved locally in Recent Requests. Check internet or FormSubmit activation email to ${ALERT_EMAIL}.`);
+  } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Request →';
-    
-    // Also optionally log to console for debugging
-    console.log('✉️ New Client Base lead for amanjain09032002@gmail.com:', newLead);
-  }, 500);
+  }
 });
 </script>
 </body>
