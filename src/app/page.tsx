@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 
+const CONTACT_EMAIL = "clientbase2026@gmail.com";
+
 type Lead = {
   id: string;
   name: string;
@@ -60,9 +62,9 @@ export default function Home() {
       setLeads(updated);
       localStorage.setItem("cb_leads", JSON.stringify(updated));
       // trigger mailto as fallback for email notification
-      const subject = encodeURIComponent(`New Client Base inquiry from ${form.name} — ${form.service}`);
-      const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nCountry: ${form.country}\nPhone: ${form.phone}\nService: ${form.service}\n\nMessage:\n${form.message}\n\n— Sent via clientbase.example.com`);
-      window.location.href = `mailto:amanjain09032002@gmail.com?subject=${subject}&body=${body}`;
+      const subject = encodeURIComponent(`New Jain&Bros inquiry from ${form.name} — ${form.service}`);
+      const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nCountry: ${form.country}\nPhone: ${form.phone}\nService: ${form.service}\n\nMessage:\n${form.message}\n\n— Sent via jainandbros.example.com`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
       setToast({ type: "success", msg: "✅ Request sent! We’ll email you within 24h. Also saved in site." });
       setForm({ name: "", email: "", company: "", country: "", phone: "", service: "Bookkeeping", message: "" });
       setShowLeads(true);
@@ -88,7 +90,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             <a href="#" className="flex items-center gap-3">
-              <img src="/logo.svg" alt="Client Base" className="h-8 w-auto" />
+              <img src="/logo.svg" alt="Jain&Bros" className="h-8 w-auto" />
             </a>
             <nav className="hidden md:flex items-center gap-8">
               {nav.map((n) => (
@@ -111,7 +113,7 @@ export default function Home() {
                 <a key={n.href} href={n.href} onClick={() => setMobileOpen(false)} className="block py-2 text-sm font-medium text-slate-700">{n.label}</a>
               ))}
               <a href="#contact" onClick={() => setMobileOpen(false)} className="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
-              <div className="pt-2 text-xs text-slate-500">amanjain09032002@gmail.com • +44 20 7123 4567</div>
+              <div className="pt-2 text-xs text-slate-500">clientbase2026@gmail.com • +44 20 7123 4567</div>
             </div>
           )}
         </div>
@@ -129,7 +131,7 @@ export default function Home() {
                 Your international business, <span className="gradient-text">managed</span> professionally — for less.
               </h1>
               <p className="text-lg text-slate-600 leading-relaxed max-w-xl">
-                We are <b className="text-slate-900">Client Base</b> — ACCA experts providing a dedicated human to run your bookkeeping, solve financial problems, build your website/app, and manage your accounts. International quality, <span className="bg-yellow-100 px-1">up to 60% cheaper</span> than local hires.
+                We are <b className="text-slate-900">Jain&Bros</b> — ACCA experts providing a dedicated human to run your bookkeeping, solve financial problems, build your website/app, and manage your accounts. International quality, <span className="bg-yellow-100 px-1">up to 60% cheaper</span> than local hires.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a href="#contact" className="px-7 py-3.5 bg-slate-900 text-white rounded-full font-semibold hover:bg-black transition shadow-lg">Start Free Consultation →</a>
@@ -279,7 +281,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="reveal space-y-6">
-              <div className="inline-flex px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold">WHY CLIENT BASE</div>
+              <div className="inline-flex px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold">WHY JAIN&BROS</div>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">ACCA in your team — without the ACCA price.</h2>
               <p className="text-slate-600 leading-relaxed">We are not software. We are <b>humans</b> — ACCA-qualified accountants and builders who become your international back-office. You get a dedicated manager who knows your business, available in your timezone, for a fraction of a local hire.</p>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -311,7 +313,7 @@ export default function Home() {
                   {[
                     { label: "UK Bookkeeper + Manager", cost: "£4,500/mo" },
                     { label: "US CPA Firm", cost: "$5,800/mo" },
-                    { label: "Client Base — Full Stack", cost: "£1,499/mo ✓", highlight: true },
+                    { label: "Jain&Bros — Full Stack", cost: "£1,499/mo ✓", highlight: true },
                   ].map((row) => (
                     <div key={row.label} className={`flex items-center justify-between p-4 rounded-2xl border ${row.highlight ? "bg-white text-slate-900 border-white" : "bg-white/5 border-white/10"}`}>
                       <span className="text-sm font-medium">{row.label}</span>
@@ -359,11 +361,11 @@ export default function Home() {
               <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Let’s talk business — globally.</h2>
               <p className="mt-3 text-slate-600">Fill the form and we’ll email you within 24 hours. Your request also appears in our site dashboard so nothing gets missed.</p>
               <div className="mt-8 space-y-4">
-                <a href="mailto:amanjain09032002@gmail.com" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                <a href="mailto:clientbase2026@gmail.com" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
                   <span className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">✉️</span>
                   <div>
                     <div className="text-sm font-semibold">Email</div>
-                    <div className="text-sm text-slate-600">amanjain09032002@gmail.com</div>
+                    <div className="text-sm text-slate-600">clientbase2026@gmail.com</div>
                   </div>
                 </a>
                 <a href="tel:+442071234567" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
@@ -381,7 +383,7 @@ export default function Home() {
                   </div>
                 </a>
               </div>
-              <p className="mt-4 text-xs text-slate-500">We reply from `amanjain09032002@gmail.com` — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
+              <p className="mt-4 text-xs text-slate-500">We reply from `clientbase2026@gmail.com` — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
             </div>
 
             <div className="reveal reveal-delay-1 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white">
@@ -447,7 +449,7 @@ export default function Home() {
                 )}
               </div>
             )}
-            <p className="mt-3 text-xs text-slate-500">Emails are sent to `amanjain09032002@gmail.com` and to the client. This table is the in-site view you asked for.</p>
+            <p className="mt-3 text-xs text-slate-500">Emails are sent to `clientbase2026@gmail.com` and to the client. This table is the in-site view you asked for.</p>
           </div>
         </div>
       </section>
@@ -457,14 +459,14 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row justify-between gap-8">
             <div>
-              <img src="/logo.svg" alt="Client Base" className="h-8 bg-white rounded-lg px-2 py-1" />
-              <p className="mt-3 text-sm text-slate-400 max-w-md">Client Base — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
+              <img src="/logo.svg" alt="Jain&Bros" className="h-8 bg-white rounded-lg px-2 py-1" />
+              <p className="mt-3 text-sm text-slate-400 max-w-md">Jain&Bros — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 text-sm">
               <div>
                 <div className="font-semibold text-white">Contact</div>
                 <div className="mt-3 space-y-2 text-slate-400">
-                  <div><a href="mailto:amanjain09032002@gmail.com" className="hover:text-white">amanjain09032002@gmail.com</a></div>
+                  <div><a href="mailto:clientbase2026@gmail.com" className="hover:text-white">clientbase2026@gmail.com</a></div>
                   <div><a href="tel:+442071234567" className="hover:text-white">+44 20 7123 4567</a></div>
                   <div><a href="https://linkedin.com/company/client-base" target="_blank" className="hover:text-white">LinkedIn: /company/client-base</a></div>
                 </div>
@@ -480,7 +482,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
-            <span>© {new Date().getFullYear()} Client Base. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Jain&Bros. All rights reserved.</span>
             <span>Built for international founders — UK • US • UAE • SG • AU</span>
           </div>
         </div>

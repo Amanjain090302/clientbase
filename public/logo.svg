@@ -6,8 +6,7 @@
     </linearGradient>
   </defs>
   <rect x="2" y="6" width="36" height="36" rx="10" fill="url(#g)"/>
-  <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">CB</text>
-  <text x="48" y="22" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0F172A" letter-spacing="-0.6">CLIENT</text>
-  <text x="48" y="38" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#2563EB" letter-spacing="-0.6">BASE</text>
-  <text x="118" y="22" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
+  <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">JB</text>
+  <text x="48" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0F172A" letter-spacing="-0.6">Jain&amp;Bros</text>
+  <text x="48" y="38" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
 </svg>

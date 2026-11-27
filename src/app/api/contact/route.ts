@@ -64,10 +64,10 @@ export async function POST(req: NextRequest) {
   save(leads.slice(0, 500));
 
   // Alert recipient - updated as per owner request
-  const ALERT_EMAIL = "amanjain09032002@gmail.com";
+  const ALERT_EMAIL = "clientbase2026@gmail.com";
   // In production, send email via Resend/SendGrid/Nodemailer to ALERT_EMAIL
   // For now, log to console (visible in `next dev` logs) for email notification simulation
-  console.log(`✉️ New Client Base lead for ${ALERT_EMAIL}:`, lead);
+  console.log(`✉️ New Jain&Bros lead for ${ALERT_EMAIL}:`, lead);
 
   return NextResponse.json({ ok: true, lead }, { status: 201 });
 }
