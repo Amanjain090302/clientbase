@@ -41,3 +41,16 @@ html { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 .float { animation: float 6s ease-in-out infinite; }
 @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+.site-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image: url('/3.jpeg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: min(80vw, 1200px) auto;
+  opacity: 0.07;
+}

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description: "ACCA-certified team managing your books, finances, accounts and digital presence worldwide — professionally & affordably.",
     type: "website",
   },
-  icons: { icon: "/logo.svg" },
+  icons: { icon: "/3.jpeg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

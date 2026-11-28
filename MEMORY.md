@@ -5,9 +5,9 @@
 
 ## Brand
 - **Name:** Jain&Bros (JB) — `Jain&Bros` + ACCA • GLOBAL tagline
-- **Logo:** `public/logo.svg:1` — 36x36 rounded gradient rect (linear #1E40AF→#06B6D4) with `JB` + Jain&Bros text mark
+- **Logo:** `public/3.jpeg` — uploaded wide logo, 1584x396 (also copied to `3.jpeg` and `docs/3.jpeg` for the static HTML versions)
 - **Tagline:** “Your international business, managed professionally — for less.”
-- **Contact:** `clientbase2026@gmail.com` • `+44 20 7123 4567` • `linkedin.com/company/client-base` (all clickable in #contact + footer)
+- **Contact:** `jainandbros@gmail.com` • `+91-9928793089` • `linkedin.com/company/jain-and-bros` • `x.com/JainBross` • `facebook.com/profile.php?id=61597182143141` • Instagram `@jainandbros` (all clickable in #contact + footer)
 
 ## Stack
 - **Framework:** Next.js 16.3.3 (App Router, `src/` dir, Turbopack), React 19.2.8, TypeScript 5
@@ -18,7 +18,7 @@
 ## Structure
 ```
 C:\Coding\client-base\
-├── public/logo.svg                — JB mark (see above)
+├── public/3.jpeg                  — uploaded Jain&Bros logo (see above)
 ├── src/app/
 │   ├── globals.css:1              — @import tailwindcss, reveal .reveal/.active, glass, animated-gradient, float keyframes
 │   ├── layout.tsx:1               — Metadata title "Jain&Bros — ACCA Global Bookkeeping..." + OG + icons, html lang en, fonts
@@ -31,12 +31,12 @@ C:\Coding\client-base\
 
 ## Page Sections (`src/app/page.tsx:1` — "use client")
 - **Header:** Sticky `glass` + border, logo, nav `[Services→#services, Why Us→#why, How it Works→#process, Contact→#contact]`, desktop LinkedIn + CTA `Get Free Consultation`, mobile hamburger ☰/✕ with drawer.
-- **Hero (`animated-gradient`):** ACCA pulse badge, H1 with `gradient-text` (Your international business, managed), subtext emphasizes ACCA, 60% cheaper, CTAs (Start Free Consultation → #contact, See Services), social proof avatars + 4.9/5 ★, floating card (Monthly Books Closed, £ stats Revenue $124,500 / Profit +22% / Saved $3.2k, progress bars, dedicated manager Sarah ACCA), network sphere.
+- **Hero (`animated-gradient`):** ACCA pulse badge, H1 with `gradient-text` (Your international business, managed), subtext emphasizes ACCA, 60% cheaper, CTAs (Start Free Consultation → #contact, See Services), social proof avatars + 50+ clients globally & across India (ACCA accounting • Software & AI automation), floating founders card (THE FOUNDERS badge, Nikhil Jain — ACCA Co-founder, Aman Jain — Co-founder & Developer, BTech CSE Manipal University Jaipur, gradient tagline), network sphere.
 - **Trust Strip:** Border-y, `TRUSTED BY FOUNDERS IN 🇬🇧 🇦🇪 🇺🇸 🇸🇬 🇦🇺`.
 - **Services (#services):** grid md:2 lg:4 — Bookkeeping (blue→cyan), Financial Problem Solving (violet→indigo), Website & App Build (emerald→teal), Dedicated Business Management (orange→red) — each icon 📒💡💻🤝, desc, 3 bullets, hover shadow, `reveal` staggered.
-- **Why ACCA (#why):** Left: WHY JAIN&BROS badge, 60%/24h/30+/ACCA stats grid, ACCA Certified Team card; Right: dark cost comparison £4,500 vs $5,800 vs Jain&Bros £1,499/mo ✓.
+- **Why ACCA (#why):** Left: WHY JAIN&BROS badge, 60%/24h/30+/ACCA stats grid, ACCA Certified Team card; Right: dark "What you save with Jain&Bros" comparison £4,500 vs Jain&Bros £999/mo ✓.
 - **Process (#process):** 3 steps 01 Discover & Quote, 02 We Deliver & Build, 03 You Grow — md:3, icons 🔍🚀📈.
-- **Contact (#contact):** Left: CONTACT badge, H2, 3 cards (Email ✉️ clientbase2026@gmail.com, Phone 📞 +44..., LinkedIn in #0A66C2). Right: dark form `bg-slate-900` — fields name*, email*, company, country, phone, service select (Bookkeeping|Financial Problem Solving|Website/App Build|Account Management|Full Package), message* 4 rows, submit → `POST /api/contact` JSON, on success: prepend to `leads` state + `localStorage cb_leads`, trigger `mailto:` to clientbase2026@gmail.com, toast success, clear form, show `Recent Requests` table (date, name, company, service, contact) — this satisfies “we can see request in site also” + email response.
+- **Contact (#contact):** Left: CONTACT badge, H2, 5 cards (Email ✉️ jainandbros@gmail.com, Phone 📞 +91-9928793089, LinkedIn, X, Facebook). Right: dark form `bg-slate-900` — fields name*, email*, company, country, phone, service select (Bookkeeping|Financial Problem Solving|Website/App Build|Account Management|Full Package), message* 4 rows, submit → `POST /api/contact` JSON, on success: prepend to `leads` state + `localStorage cb_leads`, trigger `mailto:` to jainandbros@gmail.com, toast success, clear form, show `Recent Requests` table (date, name, company, service, contact) — this satisfies “we can see request in site also” + email response.
 - **Footer:** Logo on white pill, description, Contact links + Links column, © year + UK US UAE SG AU.
 
 ## Data & API
@@ -47,7 +47,7 @@ C:\Coding\client-base\
 
 ## Animations & Responsive
 - **Tailwind:** responsive `sm:` `lg:` grids, `px-4 sm:px-6 lg:px-8`, `h-16` header, `text-4xl sm:text-5xl lg:text-[52px]`
-- **CSS:** `reveal` opacity+translateY 0.7s, staggered `reveal-delay-1/2/3`, IntersectionObserver threshold 0.12, `float` 6s, `animated-gradient` radial blobs, `glass` backdrop-blur.
+- **CSS:** `reveal` opacity+translateY 0.7s, staggered `reveal-delay-1/2/3`, IntersectionObserver threshold 0.12, `float` 6s, `animated-gradient` radial blobs, `glass` backdrop-blur, `.site-watermark` single fixed centered logo at 7% opacity, sized min(80vw, 1200px).
 - **Fonts:** Google Inter + Plus Jakarta Sans via next/font, display swap.
 
 ## Build & Deploy
@@ -61,7 +61,7 @@ C:\Coding\client-base\
 ## Next Actions for Operator
 - View: http://localhost:3000 (dev) or http://localhost:3000 after `npm run dev`.
 - Test form: fill → Submit → check `data/leads.json` + table appears + mailto opens.
-- Edit branding: logo `public/logo.svg`, colors in `globals.css` gradient, contact details in `page.tsx` (3 cards + footer).
+- Edit branding: logo `public/3.jpeg`, colors in `globals.css` gradient, contact details in `page.tsx` (5 cards + footer).
 - Production email: implement Resend in `route.ts` POST.
 
 ---

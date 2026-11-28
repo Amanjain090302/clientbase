@@ -47,31 +47,24 @@ tailwind.config = {
   }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
   .float { animation: float 6s ease-in-out infinite; }
+  .site-watermark {
+    position: fixed; inset: 0; z-index: 30; pointer-events: none;
+    background-image: url('3.jpeg'); background-repeat: no-repeat; background-position: center; background-attachment: fixed; background-size: min(80vw, 1200px) auto; opacity: 0.07;
+  }
   /* custom form placeholder */
   ::placeholder { color: #94a3b8; }
   select option { color: #0f172a; }
 </style>
 </head>
 <body class="min-h-screen bg-white text-slate-900">
+<div class="site-watermark" aria-hidden="true"></div>
 
 <!-- Header -->
 <header class="sticky top-0 z-50 glass border-b border-slate-200/60">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between">
-      <a href="#" class="flex items-center gap-3" aria-label="Jain&Bros Home">
-        <!-- Inline Logo SVG -->
-        <svg width="168" height="40" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto">
-          <defs>
-            <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1E40AF"/>
-              <stop offset="100%" stop-color="#06B6D4"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="6" width="36" height="36" rx="10" fill="url(#logo-g)"/>
-          <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">JB</text>
-          <text x="48" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0F172A" letter-spacing="-0.6">Jain&amp;Bros</text>
-          <text x="48" y="38" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
-        </svg>
+    <div class="flex h-20 items-center justify-between">
+      <a href="#" class="flex items-center gap-3 rounded-xl bg-white px-2 py-1 shadow-sm" aria-label="Jain&Bros Home">
+        <img src="3.jpeg" alt="Jain&Bros" class="h-16 w-auto">
       </a>
       <nav class="hidden md:flex items-center gap-8">
         <a href="#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Services</a>
@@ -80,7 +73,10 @@ tailwind.config = {
         <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Contact</a>
       </nav>
       <div class="hidden md:flex items-center gap-3">
-        <a href="https://linkedin.com/company/client-base" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 transition">LinkedIn</a>
+        <a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 transition">LinkedIn</a>
+        <a href="https://x.com/JainBross" target="_blank" class="text-sm text-slate-500 hover:text-slate-900 transition">X</a>
+        <a href="https://www.facebook.com/profile.php?id=61597182143141" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 transition">Facebook</a>
+        <a href="https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah" target="_blank" class="text-sm text-slate-500 hover:text-pink-600 transition">Instagram</a>
         <a href="#contact" class="px-5 py-2.5 bg-blue-600 text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">Get Free Consultation →</a>
       </div>
       <button id="mobileBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle menu">
@@ -93,7 +89,13 @@ tailwind.config = {
       <a href="#process" class="mobile-link block py-2 text-sm font-medium text-slate-700">How it Works</a>
       <a href="#contact" class="mobile-link block py-2 text-sm font-medium text-slate-700">Contact</a>
       <a href="#contact" class="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
-      <div class="pt-2 text-xs text-slate-500">clientbase2026@gmail.com • +44 20 7123 4567</div>
+      <div class="pt-2 text-xs text-slate-500">jainandbros@gmail.com • +91-9928793089</div>
+      <div class="flex gap-4 text-xs text-slate-500">
+        <a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="hover:text-blue-600">LinkedIn</a>
+        <a href="https://x.com/JainBross" target="_blank" class="hover:text-slate-900">X</a>
+        <a href="https://www.facebook.com/profile.php?id=61597182143141" target="_blank" class="hover:text-blue-600">Facebook</a>
+        <a href="https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah" target="_blank" class="hover:text-pink-600">Instagram</a>
+      </div>
     </div>
   </div>
 </header>
@@ -124,69 +126,46 @@ tailwind.config = {
             <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">+2k</div>
           </div>
           <div class="text-sm">
-            <div class="font-semibold text-slate-900">★★★★★ 4.9/5 from 400+ global clients</div>
-            <div class="text-slate-500 text-xs">UK • UAE • US • Singapore • Australia</div>
+            <div class="font-semibold text-slate-900">★★★★★ 50+ clients globally &amp; across India</div>
+            <div class="text-slate-500 text-xs">ACCA accounting • Software &amp; AI automation</div>
           </div>
         </div>
       </div>
 
       <div class="relative lg:h-[520px] reveal reveal-delay-1 active">
         <div class="float bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-7">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white font-bold">£</div>
-              <div>
-                <div class="text-sm font-semibold">Monthly Books Closed</div>
-                <div class="text-xs text-slate-500">ACCA reviewed • On time</div>
+          <div class="mb-6">
+            <span class="inline-flex px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold tracking-widest">THE FOUNDERS</span>
+            <div class="mt-2 text-lg font-extrabold tracking-tight text-slate-900">ACCA expertise meets AI engineering</div>
+            <div class="text-xs text-slate-500">Accountants and builders, leading the firm together.</div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 text-white">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-bold">Nikhil Jain</div>
+                <div class="text-xs text-slate-300 truncate">ACCA Co-founder • Accounting standards, review &amp; advisory</div>
               </div>
+              <span class="px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold">✓ Reconciled</span>
-          </div>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="bg-slate-50 rounded-2xl p-3">
-              <div class="text-[11px] text-slate-500">Revenue</div>
-              <div class="text-sm font-bold text-slate-900">$124,500</div>
-            </div>
-            <div class="bg-slate-50 rounded-2xl p-3">
-              <div class="text-[11px] text-slate-500">Profit</div>
-              <div class="text-sm font-bold text-green-600">+22%</div>
-            </div>
-            <div class="bg-slate-50 rounded-2xl p-3">
-              <div class="text-[11px] text-slate-500">Saved</div>
-              <div class="text-sm font-bold text-blue-600">$3.2k/mo</div>
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-slate-900">Aman Jain</div>
+                <div class="text-xs text-slate-600 truncate">Co-founder &amp; Developer • BTech CSE, Manipal University Jaipur</div>
+              </div>
+              <span class="px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
             </div>
           </div>
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="text-slate-600">Bookkeeping & VAT</span>
-              <span class="font-semibold">100%</span>
-            </div>
-            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-blue-600 h-1.5 rounded-full" style="width:100%"></div></div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="text-slate-600">Financial Health Score</span>
-              <span class="font-semibold">94/100</span>
-            </div>
-            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-green-600 h-1.5 rounded-full" style="width:94%"></div></div>
-            <div class="flex items-center justify-between text-sm">
-              <span class="text-slate-600">App/Website Uptime</span>
-              <span class="font-semibold">99.9%</span>
-            </div>
-            <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-cyan-500 h-1.5 rounded-full" style="width:99%"></div></div>
-          </div>
-          <div class="mt-6 flex items-center gap-3 p-3 bg-slate-900 rounded-2xl text-white">
-            <img src="https://i.pravatar.cc/100?img=33" alt="Sarah" class="w-9 h-9 rounded-full object-cover" loading="lazy">
-            <div class="flex-1 min-w-0">
-              <div class="text-sm font-semibold">Your Dedicated Manager</div>
-              <div class="text-xs text-slate-300 truncate">Sarah • ACCA • Available in your timezone</div>
-            </div>
-            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          <div class="mt-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold">
+            Automated books. ACCA signed off. Founder-led.
           </div>
         </div>
         <div class="absolute -bottom-4 -right-4 hidden lg:flex items-center gap-2 bg-white border border-slate-100 rounded-2xl shadow-xl px-4 py-3">
           <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">✓</span>
           <div>
-            <div class="text-xs font-semibold">ACCA Approved</div>
-            <div class="text-[11px] text-slate-500">Global standards</div>
+            <div class="text-xs font-semibold">Founder-led</div>
+            <div class="text-[11px] text-slate-500">ACCA + engineering</div>
           </div>
         </div>
       </div>
@@ -296,19 +275,15 @@ tailwind.config = {
       <div class="reveal reveal-delay-1 relative">
         <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white overflow-hidden relative">
           <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
-          <h3 class="text-xl font-bold relative">What you save</h3>
+          <h3 class="text-xl font-bold relative">What you save with Jain&Bros</h3>
           <div class="mt-6 space-y-4 relative">
             <div class="flex items-center justify-between p-4 rounded-2xl border bg-white/5 border-white/10">
               <span class="text-sm font-medium">UK Bookkeeper + Manager</span>
               <span class="font-bold">£4,500/mo</span>
             </div>
-            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white/5 border-white/10">
-              <span class="text-sm font-medium">US CPA Firm</span>
-              <span class="font-bold">$5,800/mo</span>
-            </div>
             <div class="flex items-center justify-between p-4 rounded-2xl border bg-white text-slate-900 border-white">
               <span class="text-sm font-medium">Jain&Bros — Full Stack</span>
-              <span class="font-bold">£1,499/mo ✓</span>
+              <span class="font-bold">£999/mo ✓</span>
             </div>
           </div>
           <p class="mt-4 text-xs text-slate-300 relative">* Includes bookkeeping, reports, dedicated manager, website/app care. No lock-in.</p>
@@ -357,29 +332,50 @@ tailwind.config = {
         <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Let’s talk business — globally.</h2>
         <p class="mt-3 text-slate-600">Fill the form and we’ll email you within 24 hours. Your request also appears in our site dashboard so nothing gets missed.</p>
         <div class="mt-8 space-y-4">
-          <a href="mailto:clientbase2026@gmail.com" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+          <a href="mailto:jainandbros@gmail.com" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
             <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">✉️</span>
             <div>
               <div class="text-sm font-semibold">Email</div>
-              <div class="text-sm text-slate-600">clientbase2026@gmail.com</div>
+              <div class="text-sm text-slate-600">jainandbros@gmail.com</div>
             </div>
           </a>
-          <a href="tel:+442071234567" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+          <a href="tel:+919928793089" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
             <span class="w-10 h-10 rounded-xl bg-green-600 text-white flex items-center justify-center flex-shrink-0">📞</span>
             <div>
               <div class="text-sm font-semibold">Phone / WhatsApp</div>
-              <div class="text-sm text-slate-600">+44 20 7123 4567</div>
+              <div class="text-sm text-slate-600">+91-9928793089</div>
             </div>
           </a>
-          <a href="https://linkedin.com/company/client-base" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+          <a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
             <span class="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center font-bold flex-shrink-0">in</span>
             <div>
               <div class="text-sm font-semibold">LinkedIn</div>
-              <div class="text-sm text-slate-600">linkedin.com/company/client-base</div>
+              <div class="text-sm text-slate-600">linkedin.com/company/jain-and-bros</div>
+            </div>
+          </a>
+          <a href="https://x.com/JainBross" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold flex-shrink-0">X</span>
+            <div>
+              <div class="text-sm font-semibold">X</div>
+              <div class="text-sm text-slate-600">x.com/JainBross</div>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61597182143141" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center font-bold flex-shrink-0">f</span>
+            <div>
+              <div class="text-sm font-semibold">Facebook</div>
+              <div class="text-sm text-slate-600">Jain&Bros</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah" target="_blank" class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center font-bold flex-shrink-0">◎</span>
+            <div>
+              <div class="text-sm font-semibold">Instagram</div>
+              <div class="text-sm text-slate-600">@jainandbros</div>
             </div>
           </a>
         </div>
-        <p class="mt-4 text-xs text-slate-500">We reply from <span class="font-mono">clientbase2026@gmail.com</span> — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
+        <p class="mt-4 text-xs text-slate-500">We reply from <span class="font-mono">jainandbros@gmail.com</span> — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
       </div>
 
       <div class="reveal reveal-delay-1 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white">
@@ -428,7 +424,7 @@ tailwind.config = {
           <tbody id="leadsBody"></tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs text-slate-500">Emails are sent to <span class="font-mono">clientbase2026@gmail.com</span> and to the client. This table is the in-site view. <span class="hidden sm:inline">Data is stored in your browser (localStorage) — works fully on GitHub Pages without a backend.</span></p>
+      <p class="mt-3 text-xs text-slate-500">Emails are sent to <span class="font-mono">jainandbros@gmail.com</span> and to the client. This table is the in-site view. <span class="hidden sm:inline">Data is stored in your browser (localStorage) — works fully on GitHub Pages without a backend.</span></p>
     </div>
   </div>
 </section>
@@ -438,14 +434,8 @@ tailwind.config = {
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col lg:flex-row justify-between gap-8">
       <div>
-        <div class="inline-flex bg-white rounded-lg px-2 py-1">
-          <svg width="168" height="40" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto">
-            <defs><linearGradient id="logo-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
-            <rect x="2" y="6" width="36" height="36" rx="10" fill="url(#logo-g2)"/>
-            <text x="10.5" y="30.5" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="white" letter-spacing="-0.5">JB</text>
-            <text x="48" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0F172A" letter-spacing="-0.6">Jain&amp;Bros</text>
-            <text x="48" y="38" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" fill="#64748B">ACCA • GLOBAL</text>
-          </svg>
+        <div class="inline-flex rounded-xl bg-white px-2 py-1">
+          <img src="3.jpeg" alt="Jain&Bros" class="h-16 w-auto">
         </div>
         <p class="mt-3 text-sm text-slate-400 max-w-md">Jain&Bros — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
       </div>
@@ -453,9 +443,12 @@ tailwind.config = {
         <div>
           <div class="font-semibold text-white">Contact</div>
           <div class="mt-3 space-y-2 text-slate-400">
-            <div><a href="mailto:clientbase2026@gmail.com" class="hover:text-white">clientbase2026@gmail.com</a></div>
-            <div><a href="tel:+442071234567" class="hover:text-white">+44 20 7123 4567</a></div>
-            <div><a href="https://linkedin.com/company/client-base" target="_blank" class="hover:text-white">LinkedIn: /company/client-base</a></div>
+            <div><a href="mailto:jainandbros@gmail.com" class="hover:text-white">jainandbros@gmail.com</a></div>
+            <div><a href="tel:+919928793089" class="hover:text-white">+91-9928793089</a></div>
+            <div><a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="hover:text-white">LinkedIn: /company/jain-and-bros</a></div>
+            <div><a href="https://x.com/JainBross" target="_blank" class="hover:text-white">X: @JainBross</a></div>
+            <div><a href="https://www.facebook.com/profile.php?id=61597182143141" target="_blank" class="hover:text-white">Facebook: Jain&Bros</a></div>
+            <div><a href="https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah" target="_blank" class="hover:text-white">Instagram: @jainandbros</a></div>
           </div>
         </div>
         <div>
@@ -561,10 +554,10 @@ function showToast(type, msg) {
   setTimeout(() => toast.classList.add('hidden'), 4000);
 }
 
-// Form submit - DIRECT EMAIL to clientbase2026@gmail.com (no mail client popup) + localStorage
+// Form submit - DIRECT EMAIL to jainandbros@gmail.com (no mail client popup) + localStorage
 // Uses FormSubmit AJAX (free, no backend needed) - sends directly from Send button to your inbox
-// FIRST SUBMISSION: FormSubmit will send activation email to clientbase2026@gmail.com - you MUST click "Activate" once, then all future submissions go directly.
-const ALERT_EMAIL = "clientbase2026@gmail.com";
+// FIRST SUBMISSION: FormSubmit will send activation email to jainandbros@gmail.com - you MUST click "Activate" once, then all future submissions go directly.
+const ALERT_EMAIL = "jainandbros@gmail.com";
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
 form.addEventListener('submit', async (e) => {

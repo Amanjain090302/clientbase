@@ -2,7 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 
-const CONTACT_EMAIL = "clientbase2026@gmail.com";
+const CONTACT_EMAIL = "jainandbros@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/company/jain-and-bros/";
+const X_URL = "https://x.com/JainBross";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597182143141";
+const INSTAGRAM_URL = "https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah";
 
 type Lead = {
   id: string;
@@ -21,7 +25,14 @@ export default function Home() {
   const [form, setForm] = useState({ name: "", email: "", company: "", country: "", phone: "", service: "Bookkeeping", message: "" });
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; msg: string } | null>(null);
-  const [leads, setLeads] = useState<Lead[]>([]);
+  const [leads, setLeads] = useState<Lead[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      return JSON.parse(localStorage.getItem("cb_leads") || "[]");
+    } catch {
+      return [];
+    }
+  });
   const [showLeads, setShowLeads] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -32,11 +43,7 @@ export default function Home() {
       { threshold: 0.12 }
     );
     document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-    // load leads from localStorage + API
-    try {
-      const local = JSON.parse(localStorage.getItem("cb_leads") || "[]");
-      setLeads(local);
-    } catch {}
+    // load leads from API
     fetch("/api/contact").then((r) => r.json()).then((d) => { if (Array.isArray(d)) setLeads(d); }).catch(() => {});
     return () => obs.disconnect();
   }, []);
@@ -68,8 +75,8 @@ export default function Home() {
       setToast({ type: "success", msg: "✅ Request sent! We’ll email you within 24h. Also saved in site." });
       setForm({ name: "", email: "", company: "", country: "", phone: "", service: "Bookkeeping", message: "" });
       setShowLeads(true);
-    } catch (err: any) {
-      setToast({ type: "error", msg: err.message || "Failed to send. Try again." });
+    } catch (err) {
+      setToast({ type: "error", msg: err instanceof Error ? err.message : "Failed to send. Try again." });
     } finally {
       setSending(false);
       setTimeout(() => setToast(null), 4000);
@@ -85,12 +92,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
+      <div className="site-watermark" aria-hidden="true" />
       {/* Header */}
       <header className="sticky top-0 z-50 glass border-b border-slate-200/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <a href="#" className="flex items-center gap-3">
-              <img src="/logo.svg" alt="Jain&Bros" className="h-8 w-auto" />
+          <div className="flex h-20 items-center justify-between">
+            <a href="#" className="flex items-center gap-3 rounded-xl bg-white px-2 py-1 shadow-sm">
+              <img src="/3.jpeg" alt="Jain&Bros" className="h-16 w-auto" />
             </a>
             <nav className="hidden md:flex items-center gap-8">
               {nav.map((n) => (
@@ -100,7 +108,10 @@ export default function Home() {
               ))}
             </nav>
             <div className="hidden md:flex items-center gap-3">
-              <a href="https://linkedin.com" target="_blank" className="text-sm text-slate-500 hover:text-blue-600">LinkedIn</a>
+              <a href={LINKEDIN_URL} target="_blank" className="text-sm text-slate-500 hover:text-blue-600">LinkedIn</a>
+              <a href={X_URL} target="_blank" className="text-sm text-slate-500 hover:text-slate-900">X</a>
+              <a href={FACEBOOK_URL} target="_blank" className="text-sm text-slate-500 hover:text-blue-600">Facebook</a>
+              <a href={INSTAGRAM_URL} target="_blank" className="text-sm text-slate-500 hover:text-pink-600">Instagram</a>
               <a href="#contact" className="px-5 py-2.5 bg-blue-600 text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">Get Free Consultation →</a>
             </div>
             <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-2 rounded-lg hover:bg-slate-100">
@@ -113,7 +124,13 @@ export default function Home() {
                 <a key={n.href} href={n.href} onClick={() => setMobileOpen(false)} className="block py-2 text-sm font-medium text-slate-700">{n.label}</a>
               ))}
               <a href="#contact" onClick={() => setMobileOpen(false)} className="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
-              <div className="pt-2 text-xs text-slate-500">clientbase2026@gmail.com • +44 20 7123 4567</div>
+              <div className="pt-2 text-xs text-slate-500">jainandbros@gmail.com • +91-9928793089</div>
+              <div className="flex gap-4 text-xs text-slate-500">
+                <a href={LINKEDIN_URL} target="_blank" className="hover:text-blue-600">LinkedIn</a>
+                <a href={X_URL} target="_blank" className="hover:text-slate-900">X</a>
+                <a href={FACEBOOK_URL} target="_blank" className="hover:text-blue-600">Facebook</a>
+                <a href={INSTAGRAM_URL} target="_blank" className="hover:text-pink-600">Instagram</a>
+              </div>
             </div>
           )}
         </div>
@@ -145,62 +162,46 @@ export default function Home() {
                   <div className="w-8 h-8 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">+2k</div>
                 </div>
                 <div className="text-sm">
-                  <div className="font-semibold text-slate-900">★★★★★ 4.9/5 from 400+ global clients</div>
-                  <div className="text-slate-500 text-xs">UK • UAE • US • Singapore • Australia</div>
+                  <div className="font-semibold text-slate-900">★★★★★ 50+ clients globally &amp; across India</div>
+                  <div className="text-slate-500 text-xs">ACCA accounting • Software &amp; AI automation</div>
                 </div>
               </div>
             </div>
 
             <div className="relative lg:h-[520px]">
               <div className="float bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-7">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center text-white font-bold">£</div>
-                    <div>
-                      <div className="text-sm font-semibold">Monthly Books Closed</div>
-                      <div className="text-xs text-slate-500">ACCA reviewed • On time</div>
+                <div className="mb-6">
+                  <span className="inline-flex px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold tracking-widest">THE FOUNDERS</span>
+                  <div className="mt-2 text-lg font-extrabold tracking-tight text-slate-900">ACCA expertise meets AI engineering</div>
+                  <div className="text-xs text-slate-500">Accountants and builders, leading the firm together.</div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 text-white">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold">Nikhil Jain</div>
+                      <div className="text-xs text-slate-300 truncate">ACCA Co-founder • Accounting standards, review &amp; advisory</div>
                     </div>
+                    <span className="px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold">✓ Reconciled</span>
-                </div>
-                <div className="grid grid-cols-3 gap-3 mb-6">
-                  {[
-                    { k: "Revenue", v: "$124,500", c: "text-slate-900" },
-                    { k: "Profit", v: "+22%", c: "text-green-600" },
-                    { k: "Saved", v: "$3.2k/mo", c: "text-blue-600" },
-                  ].map((s) => (
-                    <div key={s.k} className="bg-slate-50 rounded-2xl p-3">
-                      <div className="text-[11px] text-slate-500">{s.k}</div>
-                      <div className={`text-sm font-bold ${s.c}`}>{s.v}</div>
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-slate-900">Aman Jain</div>
+                      <div className="text-xs text-slate-600 truncate">Co-founder &amp; Developer • BTech CSE, Manipal University Jaipur</div>
                     </div>
-                  ))}
-                </div>
-                <div className="space-y-2.5">
-                  {[
-                    { t: "Bookkeeping & VAT", p: "100%" },
-                    { t: "Financial Health Score", p: "94/100" },
-                    { t: "App/Website Uptime", p: "99.9%" },
-                  ].map((row) => (
-                    <div key={row.t} className="flex items-center justify-between text-sm">
-                      <span className="text-slate-600">{row.t}</span>
-                      <span className="font-semibold">{row.p}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 flex items-center gap-3 p-3 bg-slate-900 rounded-2xl text-white">
-                  <img src="https://i.pravatar.cc/100?img=33" alt="" className="w-9 h-9 rounded-full" />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold">Your Dedicated Manager</div>
-                    <div className="text-xs text-slate-300 truncate">Sarah • ACCA • Available in your timezone</div>
+                    <span className="px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
                   </div>
-                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                </div>
+                <div className="mt-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold">
+                  Automated books. ACCA signed off. Founder-led.
                 </div>
               </div>
               <div className="absolute -bottom-4 -right-4 hidden lg:flex items-center gap-2 bg-white border border-slate-100 rounded-2xl shadow-xl px-4 py-3">
                 <span className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">✓</span>
                 <div>
-                  <div className="text-xs font-semibold">ACCA Approved</div>
-                  <div className="text-[11px] text-slate-500">Global standards</div>
+                  <div className="text-xs font-semibold">Founder-led</div>
+                  <div className="text-[11px] text-slate-500">ACCA + engineering</div>
                 </div>
               </div>
             </div>
@@ -308,12 +309,11 @@ export default function Home() {
             <div className="reveal reveal-delay-1 relative">
               <div className="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white overflow-hidden relative">
                 <div className="absolute -top-20 -right-20 w-64 h-64 bg-blue-600 rounded-full blur-3xl opacity-20" />
-                <h3 className="text-xl font-bold">What you save</h3>
+                <h3 className="text-xl font-bold">What you save with Jain&Bros</h3>
                 <div className="mt-6 space-y-4">
                   {[
                     { label: "UK Bookkeeper + Manager", cost: "£4,500/mo" },
-                    { label: "US CPA Firm", cost: "$5,800/mo" },
-                    { label: "Jain&Bros — Full Stack", cost: "£1,499/mo ✓", highlight: true },
+                    { label: "Jain&Bros — Full Stack", cost: "£999/mo ✓", highlight: true },
                   ].map((row) => (
                     <div key={row.label} className={`flex items-center justify-between p-4 rounded-2xl border ${row.highlight ? "bg-white text-slate-900 border-white" : "bg-white/5 border-white/10"}`}>
                       <span className="text-sm font-medium">{row.label}</span>
@@ -361,29 +361,50 @@ export default function Home() {
               <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Let’s talk business — globally.</h2>
               <p className="mt-3 text-slate-600">Fill the form and we’ll email you within 24 hours. Your request also appears in our site dashboard so nothing gets missed.</p>
               <div className="mt-8 space-y-4">
-                <a href="mailto:clientbase2026@gmail.com" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
                   <span className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">✉️</span>
                   <div>
                     <div className="text-sm font-semibold">Email</div>
-                    <div className="text-sm text-slate-600">clientbase2026@gmail.com</div>
+                    <div className="text-sm text-slate-600">jainandbros@gmail.com</div>
                   </div>
                 </a>
-                <a href="tel:+442071234567" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                <a href="tel:+919928793089" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
                   <span className="w-10 h-10 rounded-xl bg-green-600 text-white flex items-center justify-center">📞</span>
                   <div>
                     <div className="text-sm font-semibold">Phone / WhatsApp</div>
-                    <div className="text-sm text-slate-600">+44 20 7123 4567</div>
+                    <div className="text-sm text-slate-600">+91-9928793089</div>
                   </div>
                 </a>
-                <a href="https://linkedin.com/company/client-base" target="_blank" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                <a href={LINKEDIN_URL} target="_blank" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
                   <span className="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center font-bold">in</span>
                   <div>
                     <div className="text-sm font-semibold">LinkedIn</div>
-                    <div className="text-sm text-slate-600">linkedin.com/company/client-base</div>
+                    <div className="text-sm text-slate-600">linkedin.com/company/jain-and-bros</div>
+                  </div>
+                </a>
+                <a href={X_URL} target="_blank" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                  <span className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold">X</span>
+                  <div>
+                    <div className="text-sm font-semibold">X</div>
+                    <div className="text-sm text-slate-600">x.com/JainBross</div>
+                  </div>
+                </a>
+                <a href={FACEBOOK_URL} target="_blank" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                  <span className="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center font-bold">f</span>
+                  <div>
+                    <div className="text-sm font-semibold">Facebook</div>
+                    <div className="text-sm text-slate-600">Jain&Bros</div>
+                  </div>
+                </a>
+                <a href={INSTAGRAM_URL} target="_blank" className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border hover:bg-white transition">
+                  <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center font-bold">◎</span>
+                  <div>
+                    <div className="text-sm font-semibold">Instagram</div>
+                    <div className="text-sm text-slate-600">@jainandbros</div>
                   </div>
                 </a>
               </div>
-              <p className="mt-4 text-xs text-slate-500">We reply from `clientbase2026@gmail.com` — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
+              <p className="mt-4 text-xs text-slate-500">We reply from jainandbros@gmail.com — check spam if not seen. Your submission is also visible below in “Recent Requests”.</p>
             </div>
 
             <div className="reveal reveal-delay-1 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white">
@@ -449,7 +470,7 @@ export default function Home() {
                 )}
               </div>
             )}
-            <p className="mt-3 text-xs text-slate-500">Emails are sent to `clientbase2026@gmail.com` and to the client. This table is the in-site view you asked for.</p>
+            <p className="mt-3 text-xs text-slate-500">Emails are sent to jainandbros@gmail.com and to the client. This table is the in-site view you asked for.</p>
           </div>
         </div>
       </section>
@@ -459,16 +480,21 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row justify-between gap-8">
             <div>
-              <img src="/logo.svg" alt="Jain&Bros" className="h-8 bg-white rounded-lg px-2 py-1" />
+              <div className="inline-flex rounded-xl bg-white px-2 py-1">
+                <img src="/3.jpeg" alt="Jain&Bros" className="h-16 w-auto" />
+              </div>
               <p className="mt-3 text-sm text-slate-400 max-w-md">Jain&Bros — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 text-sm">
               <div>
                 <div className="font-semibold text-white">Contact</div>
                 <div className="mt-3 space-y-2 text-slate-400">
-                  <div><a href="mailto:clientbase2026@gmail.com" className="hover:text-white">clientbase2026@gmail.com</a></div>
-                  <div><a href="tel:+442071234567" className="hover:text-white">+44 20 7123 4567</a></div>
-                  <div><a href="https://linkedin.com/company/client-base" target="_blank" className="hover:text-white">LinkedIn: /company/client-base</a></div>
+                  <div><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">jainandbros@gmail.com</a></div>
+                  <div><a href="tel:+919928793089" className="hover:text-white">+91-9928793089</a></div>
+                  <div><a href={LINKEDIN_URL} target="_blank" className="hover:text-white">LinkedIn: /company/jain-and-bros</a></div>
+                  <div><a href={X_URL} target="_blank" className="hover:text-white">X: @JainBross</a></div>
+                  <div><a href={FACEBOOK_URL} target="_blank" className="hover:text-white">Facebook: Jain&Bros</a></div>
+                  <div><a href={INSTAGRAM_URL} target="_blank" className="hover:text-white">Instagram: @jainandbros</a></div>
                 </div>
               </div>
               <div>
