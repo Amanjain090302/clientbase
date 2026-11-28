@@ -46,7 +46,7 @@ C:\Coding\client-base\
 - **Frontend sync:** `useEffect` loads `localStorage cb_leads` then fetches API, merges. Form also writes localStorage. Table toggles Show/Hide (`showLeads`).
 
 ## Animations & Responsive
-- **Tailwind:** responsive `sm:` `lg:` grids, `px-4 sm:px-6 lg:px-8`, `h-16 md:h-20` header, mobile-scaled logo `h-10 sm:h-12 md:h-16`, compact founder rows with badges hidden below `sm`, wrapped social proof/savings rows, stacked mobile footer links, accessible 44px menu toggle, `text-4xl sm:text-5xl lg:text-[52px]`
+- **Tailwind:** responsive `sm:` `lg:` grids, `px-4 sm:px-6 lg:px-8`, `h-16 md:h-20` header, mobile-scaled logo `h-10 sm:h-12 md:h-16`, compact aligned tiles `p-5 sm:p-6/8` with `gap-4 sm:gap-6`, 2-column mobile nav chips, compact founder rows with badges hidden below `sm`, wrapped social proof/savings rows, stacked mobile footer links, accessible 44px menu toggle, `text-4xl sm:text-5xl lg:text-[52px]`
 - **CSS:** `reveal` opacity+translateY 0.7s, staggered `reveal-delay-1/2/3`, IntersectionObserver threshold 0.12, `float` 6s, `animated-gradient` radial blobs, `glass` backdrop-blur, `.site-watermark` single fixed centered logo at 7% opacity, sized min(80vw, 1200px).
 - **Fonts:** Google Inter + Plus Jakarta Sans via next/font, display swap.
 
