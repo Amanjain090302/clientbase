@@ -91,14 +91,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       <div className="site-watermark" aria-hidden="true" />
       {/* Header */}
       <header className="sticky top-0 z-50 glass border-b border-slate-200/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
+          <div className="flex h-16 md:h-20 items-center justify-between">
             <a href="#" className="flex items-center gap-3 rounded-xl bg-white px-2 py-1 shadow-sm">
-              <img src="/3.jpeg" alt="Jain&Bros" className="h-16 w-auto" />
+              <img src="/3.jpeg" alt="Jain&Bros" className="h-10 sm:h-12 md:h-16 w-auto" />
             </a>
             <nav className="hidden md:flex items-center gap-8">
               {nav.map((n) => (
@@ -125,7 +125,7 @@ export default function Home() {
               ))}
               <a href="#contact" onClick={() => setMobileOpen(false)} className="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
               <div className="pt-2 text-xs text-slate-500">jainandbros@gmail.com • +91-9928793089</div>
-              <div className="flex gap-4 text-xs text-slate-500">
+              <div className="flex flex-wrap gap-4 text-xs text-slate-500">
                 <a href={LINKEDIN_URL} target="_blank" className="hover:text-blue-600">LinkedIn</a>
                 <a href={X_URL} target="_blank" className="hover:text-slate-900">X</a>
                 <a href={FACEBOOK_URL} target="_blank" className="hover:text-blue-600">Facebook</a>
@@ -481,11 +481,11 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row justify-between gap-8">
             <div>
               <div className="inline-flex rounded-xl bg-white px-2 py-1">
-                <img src="/3.jpeg" alt="Jain&Bros" className="h-16 w-auto" />
+                <img src="/3.jpeg" alt="Jain&Bros" className="h-12 sm:h-16 w-auto" />
               </div>
               <p className="mt-3 text-sm text-slate-400 max-w-md">Jain&Bros — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
             </div>
-            <div className="grid grid-cols-2 gap-8 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
               <div>
                 <div className="font-semibold text-white">Contact</div>
                 <div className="mt-3 space-y-2 text-slate-400">

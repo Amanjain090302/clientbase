@@ -34,7 +34,7 @@ tailwind.config = {
   .reveal-delay-1 { transition-delay: .12s }
   .reveal-delay-2 { transition-delay: .24s }
   .reveal-delay-3 { transition-delay: .36s }
-  .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.85); -webkit-backdrop-filter: blur(12px); }
+  .glass { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); background: rgba(255,255,255,0.85); }
   .animated-gradient {
     background: radial-gradient(1200px 600px at 20% -10%, #dbeafe 0%, transparent 60%),
                 radial-gradient(1000px 500px at 90% 10%, #e0f2fe 0%, transparent 60%),
@@ -49,22 +49,22 @@ tailwind.config = {
   .float { animation: float 6s ease-in-out infinite; }
   .site-watermark {
     position: fixed; inset: 0; z-index: 30; pointer-events: none;
-    background-image: url('3.jpeg'); background-repeat: no-repeat; background-position: center; background-attachment: fixed; background-size: min(80vw, 1200px) auto; opacity: 0.07;
+    background-image: url('3.jpeg'); background-repeat: no-repeat; background-position: center; background-attachment: fixed; background-size: 80vw auto; background-size: min(80vw, 1200px) auto; opacity: 0.07;
   }
   /* custom form placeholder */
   ::placeholder { color: #94a3b8; }
   select option { color: #0f172a; }
 </style>
 </head>
-<body class="min-h-screen bg-white text-slate-900">
+<body class="min-h-screen bg-white text-slate-900 overflow-x-hidden">
 <div class="site-watermark" aria-hidden="true"></div>
 
 <!-- Header -->
 <header class="sticky top-0 z-50 glass border-b border-slate-200/60">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-20 items-center justify-between">
+    <div class="flex h-16 md:h-20 items-center justify-between">
       <a href="#" class="flex items-center gap-3 rounded-xl bg-white px-2 py-1 shadow-sm" aria-label="Jain&Bros Home">
-        <img src="3.jpeg" alt="Jain&Bros" class="h-16 w-auto">
+        <img src="3.jpeg" alt="Jain&Bros" class="h-10 sm:h-12 md:h-16 w-auto">
       </a>
       <nav class="hidden md:flex items-center gap-8">
         <a href="#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Services</a>
@@ -90,7 +90,7 @@ tailwind.config = {
       <a href="#contact" class="mobile-link block py-2 text-sm font-medium text-slate-700">Contact</a>
       <a href="#contact" class="block mt-3 px-5 py-3 bg-blue-600 text-white rounded-full text-center font-semibold">Get Free Consultation</a>
       <div class="pt-2 text-xs text-slate-500">jainandbros@gmail.com • +91-9928793089</div>
-      <div class="flex gap-4 text-xs text-slate-500">
+      <div class="flex flex-wrap gap-4 text-xs text-slate-500">
         <a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="hover:text-blue-600">LinkedIn</a>
         <a href="https://x.com/JainBross" target="_blank" class="hover:text-slate-900">X</a>
         <a href="https://www.facebook.com/profile.php?id=61597182143141" target="_blank" class="hover:text-blue-600">Facebook</a>
@@ -435,11 +435,11 @@ tailwind.config = {
     <div class="flex flex-col lg:flex-row justify-between gap-8">
       <div>
         <div class="inline-flex rounded-xl bg-white px-2 py-1">
-          <img src="3.jpeg" alt="Jain&Bros" class="h-16 w-auto">
+          <img src="3.jpeg" alt="Jain&Bros" class="h-12 sm:h-16 w-auto">
         </div>
         <p class="mt-3 text-sm text-slate-400 max-w-md">Jain&Bros — ACCA-led bookkeeping, financial solutions & human business management for international clients. Professional quality, 60% less cost.</p>
       </div>
-      <div class="grid grid-cols-2 gap-8 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
         <div>
           <div class="font-semibold text-white">Contact</div>
           <div class="mt-3 space-y-2 text-slate-400">

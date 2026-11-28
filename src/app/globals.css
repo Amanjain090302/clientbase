@@ -22,7 +22,7 @@ html { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
 .reveal-delay-3 { transition-delay: .36s }
 
 /* glass */
-.glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
+.glass { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
 
 /* animated gradient bg */
 .animated-gradient {
@@ -51,6 +51,7 @@ html { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
   background-repeat: no-repeat;
   background-position: center;
   background-attachment: fixed;
+  background-size: 80vw auto;
   background-size: min(80vw, 1200px) auto;
   opacity: 0.07;
 }
