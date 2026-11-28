@@ -114,12 +114,12 @@ export default function Home() {
               <a href={INSTAGRAM_URL} target="_blank" className="text-sm text-slate-500 hover:text-pink-600">Instagram</a>
               <a href="#contact" className="px-5 py-2.5 bg-blue-600 text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">Get Free Consultation →</a>
             </div>
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-2 rounded-lg hover:bg-slate-100">
+            <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen} aria-controls="mobile-menu" className="md:hidden p-3 -mr-1 rounded-lg hover:bg-slate-100">
               <span className="text-xl">{mobileOpen ? "✕" : "☰"}</span>
             </button>
           </div>
           {mobileOpen && (
-            <div className="md:hidden pb-4 border-t border-slate-100 pt-4 space-y-3">
+            <div id="mobile-menu" className="md:hidden pb-4 border-t border-slate-100 pt-4 space-y-3">
               {nav.map((n) => (
                 <a key={n.href} href={n.href} onClick={() => setMobileOpen(false)} className="block py-2 text-sm font-medium text-slate-700">{n.label}</a>
               ))}
@@ -154,8 +154,8 @@ export default function Home() {
                 <a href="#contact" className="px-7 py-3.5 bg-slate-900 text-white rounded-full font-semibold hover:bg-black transition shadow-lg">Start Free Consultation →</a>
                 <a href="#services" className="px-7 py-3.5 bg-white border border-slate-200 rounded-full font-semibold hover:bg-slate-50 transition">See Services</a>
               </div>
-              <div className="flex items-center gap-6 pt-2">
-                <div className="flex -space-x-2">
+              <div className="flex flex-wrap items-center gap-4 pt-2 sm:gap-6">
+                <div className="flex shrink-0 -space-x-2">
                   {[1, 2, 3].map((i) => (
                     <img key={i} src={`https://i.pravatar.cc/100?img=${10 + i}`} alt="" className="w-8 h-8 rounded-full border-2 border-white" />
                   ))}
@@ -176,21 +176,21 @@ export default function Home() {
                   <div className="text-xs text-slate-500">Accountants and builders, leading the firm together.</div>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 text-white">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
+                  <div className="flex items-center gap-3 p-3 rounded-2xl sm:gap-4 sm:p-4 bg-slate-900 text-white">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
                     <div className="flex-1 min-w-0">
                       <div className="font-bold">Nikhil Jain</div>
                       <div className="text-xs text-slate-300 truncate">ACCA Co-founder • Accounting standards, review &amp; advisory</div>
                     </div>
-                    <span className="px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
+                    <span className="hidden sm:inline-block px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
                   </div>
-                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
+                  <div className="flex items-center gap-3 p-3 rounded-2xl sm:gap-4 sm:p-4 bg-blue-50 border border-blue-100">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
                     <div className="flex-1 min-w-0">
                       <div className="font-bold text-slate-900">Aman Jain</div>
                       <div className="text-xs text-slate-600 truncate">Co-founder &amp; Developer • BTech CSE, Manipal University Jaipur</div>
                     </div>
-                    <span className="px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
+                    <span className="hidden sm:inline-block px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
                   </div>
                 </div>
                 <div className="mt-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold">
@@ -261,7 +261,7 @@ export default function Home() {
               },
             ].map((s, i) => (
               <div key={s.title} className={`reveal reveal-delay-${(i % 3) + 1} bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition`}>
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-xl`}>{s.icon}</div>
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-xl`}>{s.icon}</div>
                 <h3 className="mt-4 font-bold text-slate-900">{s.title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
                 <ul className="mt-4 space-y-1.5">
@@ -315,9 +315,9 @@ export default function Home() {
                     { label: "UK Bookkeeper + Manager", cost: "£4,500/mo" },
                     { label: "Jain&Bros — Full Stack", cost: "£999/mo ✓", highlight: true },
                   ].map((row) => (
-                    <div key={row.label} className={`flex items-center justify-between p-4 rounded-2xl border ${row.highlight ? "bg-white text-slate-900 border-white" : "bg-white/5 border-white/10"}`}>
-                      <span className="text-sm font-medium">{row.label}</span>
-                      <span className="font-bold">{row.cost}</span>
+                    <div key={row.label} className={`flex items-center justify-between gap-3 p-3 rounded-2xl border sm:p-4 ${row.highlight ? "bg-white text-slate-900 border-white" : "bg-white/5 border-white/10"}`}>
+                      <span className="text-xs font-medium sm:text-sm">{row.label}</span>
+                      <span className="whitespace-nowrap text-xs font-bold sm:text-sm">{row.cost}</span>
                     </div>
                   ))}
                 </div>
@@ -488,7 +488,7 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
               <div>
                 <div className="font-semibold text-white">Contact</div>
-                <div className="mt-3 space-y-2 text-slate-400">
+                <div className="mt-3 space-y-2 text-slate-400 break-words">
                   <div><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">jainandbros@gmail.com</a></div>
                   <div><a href="tel:+919928793089" className="hover:text-white">+91-9928793089</a></div>
                   <div><a href={LINKEDIN_URL} target="_blank" className="hover:text-white">LinkedIn: /company/jain-and-bros</a></div>

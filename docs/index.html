@@ -79,7 +79,7 @@ tailwind.config = {
         <a href="https://www.instagram.com/invites/contact/?utm_content=za5ldk6&knvt=pfdrprnnsvah" target="_blank" class="text-sm text-slate-500 hover:text-pink-600 transition">Instagram</a>
         <a href="#contact" class="px-5 py-2.5 bg-blue-600 text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm">Get Free Consultation →</a>
       </div>
-      <button id="mobileBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle menu">
+      <button id="mobileBtn" class="md:hidden p-3 -mr-1 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span id="mobileIcon" class="text-xl">☰</span>
       </button>
     </div>
@@ -118,8 +118,8 @@ tailwind.config = {
           <a href="#contact" class="px-7 py-3.5 bg-slate-900 text-white rounded-full font-semibold hover:bg-black transition shadow-lg">Start Free Consultation →</a>
           <a href="#services" class="px-7 py-3.5 bg-white border border-slate-200 rounded-full font-semibold hover:bg-slate-50 transition">See Services</a>
         </div>
-        <div class="flex items-center gap-6 pt-2">
-          <div class="flex -space-x-2">
+        <div class="flex flex-wrap items-center gap-4 pt-2 sm:gap-6">
+          <div class="flex shrink-0 -space-x-2">
             <img src="https://i.pravatar.cc/100?img=11" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
             <img src="https://i.pravatar.cc/100?img=12" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
             <img src="https://i.pravatar.cc/100?img=13" alt="client" class="w-8 h-8 rounded-full border-2 border-white object-cover" loading="lazy">
@@ -140,21 +140,21 @@ tailwind.config = {
             <div class="text-xs text-slate-500">Accountants and builders, leading the firm together.</div>
           </div>
           <div class="space-y-3">
-            <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 text-white">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
+            <div class="flex items-center gap-3 p-3 rounded-2xl sm:gap-4 sm:p-4 bg-slate-900 text-white">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-sm font-extrabold">NJ</div>
               <div class="flex-1 min-w-0">
                 <div class="font-bold">Nikhil Jain</div>
                 <div class="text-xs text-slate-300 truncate">ACCA Co-founder • Accounting standards, review &amp; advisory</div>
               </div>
-              <span class="px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
+              <span class="hidden sm:inline-block px-2 py-1 rounded-full bg-white/10 text-[10px] font-semibold">ACCA</span>
             </div>
-            <div class="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
+            <div class="flex items-center gap-3 p-3 rounded-2xl sm:gap-4 sm:p-4 bg-blue-50 border border-blue-100">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center text-sm font-extrabold">AJ</div>
               <div class="flex-1 min-w-0">
                 <div class="font-bold text-slate-900">Aman Jain</div>
                 <div class="text-xs text-slate-600 truncate">Co-founder &amp; Developer • BTech CSE, Manipal University Jaipur</div>
               </div>
-              <span class="px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
+              <span class="hidden sm:inline-block px-2 py-1 rounded-full bg-white text-blue-700 text-[10px] font-semibold">AI &amp; Software</span>
             </div>
           </div>
           <div class="mt-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold">
@@ -277,13 +277,13 @@ tailwind.config = {
           <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
           <h3 class="text-xl font-bold relative">What you save with Jain&Bros</h3>
           <div class="mt-6 space-y-4 relative">
-            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white/5 border-white/10">
-              <span class="text-sm font-medium">UK Bookkeeper + Manager</span>
-              <span class="font-bold">£4,500/mo</span>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border sm:p-4 bg-white/5 border-white/10">
+              <span class="text-xs font-medium sm:text-sm">UK Bookkeeper + Manager</span>
+              <span class="whitespace-nowrap text-xs font-bold sm:text-sm">£4,500/mo</span>
             </div>
-            <div class="flex items-center justify-between p-4 rounded-2xl border bg-white text-slate-900 border-white">
-              <span class="text-sm font-medium">Jain&Bros — Full Stack</span>
-              <span class="font-bold">£999/mo ✓</span>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border sm:p-4 bg-white text-slate-900 border-white">
+              <span class="text-xs font-medium sm:text-sm">Jain&Bros — Full Stack</span>
+              <span class="whitespace-nowrap text-xs font-bold sm:text-sm">£999/mo ✓</span>
             </div>
           </div>
           <p class="mt-4 text-xs text-slate-300 relative">* Includes bookkeeping, reports, dedicated manager, website/app care. No lock-in.</p>
@@ -442,7 +442,7 @@ tailwind.config = {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
         <div>
           <div class="font-semibold text-white">Contact</div>
-          <div class="mt-3 space-y-2 text-slate-400">
+          <div class="mt-3 space-y-2 text-slate-400 break-words">
             <div><a href="mailto:jainandbros@gmail.com" class="hover:text-white">jainandbros@gmail.com</a></div>
             <div><a href="tel:+919928793089" class="hover:text-white">+91-9928793089</a></div>
             <div><a href="https://www.linkedin.com/company/jain-and-bros/" target="_blank" class="hover:text-white">LinkedIn: /company/jain-and-bros</a></div>
@@ -481,11 +481,13 @@ mobileBtn.addEventListener('click', () => {
   mobileOpen = !mobileOpen;
   mobileMenu.classList.toggle('hidden', !mobileOpen);
   mobileIcon.textContent = mobileOpen ? '✕' : '☰';
+  mobileBtn.setAttribute('aria-expanded', String(mobileOpen));
 });
 document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
   mobileOpen = false;
   mobileMenu.classList.add('hidden');
   mobileIcon.textContent = '☰';
+  mobileBtn.setAttribute('aria-expanded', 'false');
 }));
 
 // Reveal on scroll
