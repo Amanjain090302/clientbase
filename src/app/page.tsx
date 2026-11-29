@@ -98,7 +98,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 sm:h-24 md:h-28 items-center justify-between">
             <a href="#" className="flex items-center gap-3 rounded-xl bg-white px-2 py-1 shadow-sm">
-              <img src="/logo.jpeg" alt="Jain&Bros" className="h-16 sm:h-20 md:h-24 w-auto max-w-[55vw] object-contain" />
+              <img src="/logo.png" alt="Jain&Bros" className="h-16 sm:h-20 md:h-24 w-auto max-w-[55vw] object-contain" />
             </a>
             <nav className="hidden md:flex items-center gap-8">
               {nav.map((n) => (
